@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancellation & Refund Policy - Prism Construction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --green-prism: #16a34a;
+            --blue-prism: #0558ab;
+            --orange-prism: #f59e0b;
+            --dark-orange: #cc5500;
+            --red-nav: #cc3e35;
+            --btn-grey: #3e3e3e;
+            --header-bg: #f3f4f6;
+            --new-grey: #5a5a5a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Global Layout --- */
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            font-family: "Manrope", sans-serif;
+            background: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* WEB: Strictly Non-Scrollable (Modified to allow scrolling for content pages like Policy) */
+        @media (min-width: 1025px) {
+            body {
+                overflow: auto;
+            }
+
+            .app-container {
+                min-height: 100vh;
+                display: flex;
+                /* Allow flex to naturally stack header, main, and footer without forcing strict rows if content is long */
+            }
+        }
+
+        /* --- Header: Sticky on all devices --- */
+        .header {
+            height: 62px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--header-bg);
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 5%;
+            }
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 500;
+            width: 100px;
+            color: #000;
+            text-decoration: none;
+            font-weight: 800;
+        }
+
+        /* Desktop Navigation */
+        .desktop-nav {
+            display: none;
+        }
+
+        @media (min-width: 1025px) {
+            .desktop-nav {
+                display: flex;
+                gap: 30px;
+                align-items: center;
+            }
+
+            .nav-link {
+                text-decoration: none;
+                color: #000;
+                font-size: 16px;
+                font-weight: 500;
+                transition: color 0.2s;
+            }
+
+            .nav-link.active {
+                color: var(--red-nav);
+            }
+
+            .nav-link:hover {
+                color: var(--red-nav);
+            }
+
+            .hamburger {
+                display: none !important;
+            }
+        }
+
+        /* Hamburger Icon */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            z-index: 1100;
+            background: transparent;
+            border: none;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: #000;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 1050;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            transform: translateY(-100%);
+            transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+            font-family: "Manrope", sans-serif;
+        }
+
+        .mobile-menu.open {
+            transform: translateY(0);
+        }
+
+        .menu-close-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 50%;
+            font-size: 18px;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu.open~.mobile-bottom-nav {
+            display: none;
+        }
+
+        .mobile-nav-link {
+            font-size: 24px;
+            font-weight: 600;
+            color: #000;
+            text-decoration: none;
+        }
+
+        .mobile-nav-link.active {
+            color: var(--red-nav);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .call-icon {
+            width: 28px;
+            height: 28px;
+            background: #fca5a533;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .call-info {
+            line-height: 1.2;
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .call-info {
+                display: block;
+            }
+        }
+
+        .call-label {
+            font-size: 11px;
+            font-weight: 500;
+            display: block;
+            text-align: left;
+        }
+
+        .call-number {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--orange-prism);
+        }
+
+        /* --- Footer Styles --- */
+        .footer-content {
+            background-color: white;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 24px 0;
+            flex-shrink: 0;
+            margin-top: auto;
+        }
+
+        .footer-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 16px;
+            transition: all 0.25s ease;
+        }
+
+        .footer-icon:hover {
+            background: var(--blue-prism);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* --- Custom Styles for Policy Content --- */
+        .policy-main {
+            flex: 1;
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 20px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .policy-section {
+            margin-top: 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-pill {
+            width: 8px;
+            height: 32px;
+            background-color: var(--blue-prism);
+            border-radius: 9999px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .policy-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #475569;
+        }
+
+        .policy-list {
+            list-style: none;
+            padding-left: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .policy-list li {
+            position: relative;
+            padding-left: 20px;
+            color: #475569;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .policy-list li::before {
+            content: "•";
+            color: #475569;
+            font-size: 20px;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        .policy-table-wrapper {
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            overflow-x: auto;
+            margin-top: 8px;
+        }
+
+        .policy-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        .policy-table th {
+            background-color: #f8fafc;
+            padding: 16px 24px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 700;
+            color: #0f172a;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .policy-table th:last-child {
+            text-align: right;
+        }
+
+        .policy-table td {
+            padding: 20px 24px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 15px;
+        }
+
+        .policy-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .policy-table td:nth-child(1) {
+            color: #334155;
+            font-weight: 600;
+        }
+
+        .policy-table td:nth-child(2) {
+            color: #475569;
+        }
+
+        .policy-table td:last-child {
+            color: #0f172a;
+            font-weight: 800;
+            text-align: right;
+        }
+
+        .contact-box {
+            background-color: #f8fafc;
+            border: 1px solid #f1f5f9;
+            border-radius: 16px;
+            padding: 40px;
+            margin-top: 60px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        @media (min-width: 768px) {
+            .contact-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .contact-label {
+            font-size: 10px;
+            font-weight: 800;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .contact-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        .contact-value a {
+            color: var(--blue-prism);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .contact-value a:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="menu-close-btn" onclick="toggleMenu()">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="index.html" class="mobile-nav-link" onclick="toggleMenu()">Home</a>
+        <a href="About.html" class="mobile-nav-link" onclick="toggleMenu()">About</a>
+        <a href="Project.html" class="mobile-nav-link" onclick="toggleMenu()">Projects</a>
+        <a href="Blog.html" class="mobile-nav-link" onclick="toggleMenu()">Blog</a>
+        <a href="Testimonials.html" class="mobile-nav-link" onclick="toggleMenu()">Testimonials</a>
+        <a href="Contact.html" class="mobile-nav-link" onclick="toggleMenu()">Contact</a>
+    </div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="header">
+            <button class="hamburger" id="hamburgerBtn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <a href="prism_why_us.html" class="logo">SANTI</a>
+
+            <nav class="desktop-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="About.html" class="nav-link">About</a>
+                <a href="Project.html" class="nav-link">Projects</a>
+                <a href="Blog.html" class="nav-link">Blog</a>
+                <a href="Testimonials.html" class="nav-link">Testimonials</a>
+                <a href="Contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-right">
+                <div class="call-icon">
+                    <svg viewBox="0 0 24 24" fill="#cc3e35" width="16" height="16">
+                        <path
+                            d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" />
+                    </svg>
+                </div>
+                <div class="call-info">
+                    <span class="call-label">Call Us</span>
+                    <span class="call-number">+91 123456789</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="policy-main">
+            <!-- PAGE TITLE -->
+            <div>
+                <h1 class="text-4xl md:text-[44px] font-extrabold text-[#0f172a] tracking-tight leading-tight">Cancellation and Refund Policy</h1>
+                <p class="text-slate-500 font-medium text-base mt-3">Santi [Hexadecimal Services Pvt. Ltd.]</p>
+            </div>
+
+            <!-- SECTION 1 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">1. Cancellation Policy</h2>
+                </div>
+                <p class="policy-text">
+                    Santi reserves the right to cancel any service or project agreement at its sole discretion if terms of service are violated or if technical constraints prevent delivery. Similarly, clients may request a cancellation of services subject to the terms outlined below.
+                </p>
+                <p class="policy-text">
+                    All cancellation requests must be formally submitted in writing to our support team to be considered valid for processing.
+                </p>
+            </div>
+
+            <!-- SECTION 2 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">2. Cancellation Request Procedure</h2>
+                </div>
+                <p class="policy-text">To initiate a cancellation, please follow these steps:</p>
+                <ul class="policy-list">
+                    <li>Send an email to <a href="mailto:support@prism.com" class="font-bold text-[#0558ab]">support@prism.com</a> with the subject line "Cancellation Request - [Your Project/Order ID]".</li>
+                    <li>Provide a detailed reason for the cancellation request.</li>
+                    <li>Attach any relevant documentation or previous correspondence related to the request.</li>
+                </ul>
+            </div>
+
+            <!-- SECTION 3 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">3. Service Cost Recovery and Refund Structure</h2>
+                </div>
+                <p class="policy-text">
+                    The following structure applies to all refunds to account for administrative overheads, initial resource allocation, and processing fees.
+                </p>
+                <div class="policy-table-wrapper">
+                    <table class="policy-table">
+                        <thead>
+                            <tr>
+                                <th>Cancellation Period</th>
+                                <th>Recovery/Processing Fee</th>
+                                <th>Refund Eligible</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Within 24 Hours of Payment</td>
+                                <td>5% Administrative Fee</td>
+                                <td>95%</td>
+                            </tr>
+                            <tr>
+                                <td>After 24 Hours - Before Commencement</td>
+                                <td>7% Service Cost Recovery</td>
+                                <td>93%</td>
+                            </tr>
+                            <tr>
+                                <td>After Service Commencement</td>
+                                <td>Pro-rata basis + 10% Fee</td>
+                                <td>Variable</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- SECTION 4 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">4. Refund Terms</h2>
+                </div>
+                <p class="policy-text">
+                    Refunds are only processed for the unused portion of services. If a specific milestone has been delivered and approved, costs associated with that milestone are non-refundable.
+                </p>
+                <p class="policy-text">
+                    Third-party costs, such as hosting fees, domain registrations, or software licenses purchased specifically for the project, are non-refundable as they are external costs incurred by Prism.
+                </p>
+            </div>
+
+            <!-- SECTION 5 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">5. Outstanding Dues and Interest</h2>
+                </div>
+                <p class="policy-text">
+                    Any outstanding payments owed to Santi must be cleared before a refund for other components can be processed. Delayed payments may attract an interest rate of 1.5% per month or the maximum allowed by law, whichever is lower.
+                </p>
+            </div>
+
+            <!-- SECTION 6 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">6. Refund Processing Timeline</h2>
+                </div>
+                <p class="policy-text">
+                    Approved refunds are processed within <strong class="text-slate-900">10-15 business days</strong> from the date of approval. The actual credit to your account may depend on your bank’s processing time.
+                </p>
+            </div>
+
+            <!-- SECTION 7 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">7. Policy Revisions</h2>
+                </div>
+                <p class="policy-text">
+                    Santi reserves the right to modify this Cancellation and Refund Policy at any time. Changes will be effective immediately upon posting to our website. It is the client's responsibility to review this policy periodically.
+                </p>
+            </div>
+
+            <!-- SECTION 8 (CONTACT) -->
+            <div class="contact-box">
+                <div class="section-header">
+                    <h2 class="section-title">8. Contact Information</h2>
+                </div>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <span class="contact-label">Email Address</span>
+                        <span class="contact-value"><a href="mailto:support@santi.com">support@santi.com</a></span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Phone Number</span>
+                        <span class="contact-value">+91 123456789</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Headquarters</span>
+                        <span class="contact-value">Prism Media ,<br>Bhubaneswar, 751001, India</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer-content bg-white py-6 lg:py-8 flex-shrink-0 mt-auto">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row md:items-center md:justify-between text-slate-400 text-[11px] lg:text-xs font-medium">
+
+                <!-- LEFT -->
+                <p class="text-center md:text-left">
+                    Copyright 2026 @ Construction
+                </p>
+
+                <!-- CENTER (Social Icons) -->
+                <div class="flex justify-center gap-4 mt-4 md:mt-0 order-2 md:order-2">
+                    <a href="#" class="footer-icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="footer-icon">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="footer-icon">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="footer-icon">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+
+                <!-- RIGHT -->
+                <div class="flex flex-col items-center md:flex-row md:space-x-8 mt-4 md:mt-0 order-2 md:order-3">
+                    <a href="Privacy-policy.html" class="hover:text-slate-900 transition">Privacy Policy</a>
+                    <a href="Cancellation-Refund.html" class="text-[#cc3e35] font-bold transition">Terms of Service</a>
+                </div>
+
+            </div>
+        </footer>
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('hamburgerBtn');
+
+            menu.classList.toggle('open');
+            btn.classList.toggle('open');
+
+            if (menu.classList.contains('open')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function handleResize() {
+            if (window.innerWidth > 1024) {
+                document.body.style.overflow = 'auto'; // Because it's a scrolling page
+                const menu = document.getElementById('mobileMenu');
+                const btn = document.getElementById('hamburgerBtn');
+                if(menu) menu.classList.remove('open');
+                if(btn) btn.classList.remove('open');
+            }
+        }
+
+        window.addEventListener('resize', handleResize);
+        handleResize();
+    </script>
+</body>
+
+</html>

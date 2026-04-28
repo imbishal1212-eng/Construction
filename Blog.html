@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - Prism Construction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --green-prism: #16a34a;
+            --blue-prism: #0558ab;
+            --neon-light: #2bae5b;
+            --orange-prism: #f59e0b;
+            --red-nav: #cc3e35;
+            --bg-gradient: linear-gradient(244.9deg, rgba(255, 255, 183, 1) 0%, rgba(244, 252, 255, 1) 46.63%, rgba(255, 255, 255, 1) 69.71%);
+            --header-bg: #f3f4f6;
+            --new-grey: #5a5a5a;
+            --card-radius: 40px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+            font-family: "Manrope", sans-serif;
+            background: var(--bg-gradient);
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* WEB: Strictly Non-Scrollable Architecture */
+        @media (min-width: 1024px) {
+            body {
+                overflow: auto;
+            }
+
+            .app-container {
+                max-height: 100vh;
+                display: flex;
+                grid-template-rows: 62px 1fr 57px;
+            }
+        }
+
+        /* --- Header: Sticky on all devices --- */
+        .header {
+            height: 62px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--header-bg);
+            flex-shrink: 0;
+            position: sticky;
+            /* Sticky position */
+            top: 0;
+            /* Stick to top */
+            z-index: 1000;
+            /* Ensure it stays above content */
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 5%;
+            }
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 500;
+            width: 100px;
+            color: #000;
+            text-decoration: none;
+        }
+
+        .desktop-nav {
+            display: none;
+        }
+
+        @media (min-width: 1025px) {
+            .desktop-nav {
+                display: flex;
+                gap: 30px;
+                align-items: center;
+            }
+
+            .nav-link {
+                text-decoration: none;
+                color: #000;
+                font-size: 16px;
+                font-weight: 500;
+            }
+
+            .nav-link.active {
+                color: var(--red-nav);
+            }
+            .hamburger {
+                display: none !important;
+            }
+        }
+
+        /* Hamburger Icon */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            z-index: 1100;
+            background: transparent;
+            border: none;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: #000;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .mobile-nav-link {
+            font-size: 24px;
+            font-weight: 600;
+            color: #000;
+            text-decoration: none;
+            padding: 10px 20px;
+        }
+
+        .mobile-nav-link.active {
+            color: var(--red-nav);
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 1050;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            transform: translateY(-100%);
+            transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+            font-family: "Manrope", sans-serif;
+        }
+
+        .menu-close-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 50%;
+
+            font-size: 18px;
+            color: #000;
+
+            border: none;
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu.open~.mobile-bottom-nav {
+            display: none;
+        }
+
+        .mobile-menu.open {
+            transform: translateY(0);
+        }
+        .mobile-nav-link { font-size: 24px; font-weight: 600; color: #000; text-decoration: none; }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .call-icon { width: 32px; height: 32px; background: #fca5a533; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .call-info { line-height: 1.1; display: none; } 
+        @media (min-width: 768px) { .call-info { display: block; } }
+        .call-label { font-size: 11px; font-weight: 500; display: block; text-align: left; }
+        .call-number { font-size: 13px; font-weight: 600; color: var(--dark-orange); }
+
+        /* --- Main Content --- */
+        .main {
+            flex: 1;
+            padding: 20px 48px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        @media (min-width: 1025px) {
+            .main {
+                display: grid;
+                grid-template-columns: 1fr 340px;
+                gap: 40px;
+                overflow: hidden;
+                padding: 10px 48px 25px;
+            }
+        }
+
+        /* --- Left Side: Hero & Grid --- */
+        .content-left {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .hero-box {
+            margin-bottom: 40px;
+            flex-shrink: 0;
+        }
+
+        .hero-title {
+            font-size: clamp(32px, 5vh, 52px);
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .hero-title .green {
+            color: var(--green-prism);
+        }
+
+        .hero-title .blue {
+            color: var(--blue-prism);
+        }
+
+        .hero-sub {
+            font-size: clamp(16px, 2vh, 22px);
+            font-weight: 300;
+            color: #000;
+            margin-top: 5px;
+        }
+
+        .blog-grid-scroll {
+            overflow-y: auto;
+            flex: 1;
+            scrollbar-width: thin;
+            scrollbar-color: var(--green-prism) transparent;
+        }
+
+        .blog-grid-scroll::-webkit-scrollbar {
+            width: 5px;
+        }
+
+        .blog-grid-scroll::-webkit-scrollbar-thumb {
+            background-color: var(--green-prism);
+            border-radius: 10px;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            padding-bottom: 20px;
+        }
+
+        @media (min-width: 640px) {
+            .grid-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* --- Blog Card --- */
+        .blog-card {
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 35px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s ease;
+            cursor: pointer;
+            border: 1.5px solid #fff;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .blog-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.15) 0%,   /* subtle top dim */
+    rgba(0, 0, 0, 0.35) 45%,  /* mid tone */
+    rgba(0, 0, 0, 0.85) 100%  /* strong bottom for text */
+  );
+            z-index: 1;
+        }
+
+        .card-info {
+            position: relative;
+            z-index: 2;
+        }
+
+        .card-tag {
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.85);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        .card-heading {
+            font-size: clamp(26px, 3.2vh, 36px);
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.1;
+            margin-top: 4px;
+        }
+
+        /* ==============================
+   BLOG CARD META
+============================== */
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-date {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 400;
+        }
+
+        .card-author {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 6px;
+        }
+
+        /* Blog Background Images Updated to match 2.jpg */
+        .blog-1 {
+            background-image: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1000&auto=format&fit=crop');
+        }
+
+        /* Steel and Sky */
+        .blog-2 {
+            background-image: url('https://images.unsplash.com/photo-1541888941259-79273ce4652e?q=80&w=1000&auto=format&fit=crop');
+        }
+
+        /* Heavy Foundations */
+        .blog-3 {
+            background-image: url('https://images.unsplash.com/photo-1516937941344-00b4e0337589?q=80&w=1000&auto=format&fit=crop');
+        }
+
+        /* Industrial Giants */
+        .blog-4 {
+            background-image: url('https://images.unsplash.com/photo-1518005020251-58296d8f8d4e?q=80&w=1000&auto=format&fit=crop');
+        }
+
+        /* Green Architecture */
+
+        /* --- Right Sidebar: Recent Blogs --- */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .recent-header {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--red-nav);
+            padding: 8px 15px 12px;
+            border-bottom: 2px solid #000;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 12px 12px 0 0;
+            flex-shrink: 0;
+        }
+
+        .recent-scroll {
+            overflow-y: auto;
+            flex: 1;
+            scrollbar-width: none;
+        }
+
+        .recent-scroll::-webkit-scrollbar {
+            display: none;
+        }
+
+        .recent-post {
+            display: flex;
+            gap: 12px;
+            padding: 18px 10px;
+            border-bottom: 1px solid var(--new-grey);
+            align-items: center;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .recent-post:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        .post-thumb {
+            width: 75px;
+            height: 55px;
+            border-radius: 6px;
+            object-fit: cover;
+            background: #cbd5e1;
+            flex-shrink: 0;
+        }
+
+        .post-label {
+            font-size: 15px;
+            line-height: 1.25;
+            color: #000;
+            font-weight: 500;
+        }
+
+        .post-label span {
+            color: var(--new-grey);
+            text-decoration: underline;
+            font-size: 13px;
+            margin-left: 5px;
+            font-weight: 400;
+        }
+
+        .post-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .post-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .post-meta {
+            font-size: 12px;
+            color: var(--new-grey);
+            margin-top: 3px;
+        }
+
+             /* ==============================
+   FOOTER SOCIAL ICONS
+============================== */
+        .footer-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            /* subtle slate */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            /* slate-500 */
+            font-size: 16px;
+            transition: all 0.25s ease;
+        }
+
+        .footer-icon:hover {
+            background: var(--blue-prism);
+            /* dark */
+            color: #fff;
+            transform: translateY(-2px);
+        }
+        
+    </style>
+</head>
+
+<body>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="menu-close-btn" onclick="toggleMenu()">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="index.html" class="mobile-nav-link" onclick="toggleMenu()">Home</a>
+        <a href="About.html" class="mobile-nav-link " onclick="toggleMenu()">About</a>
+        <a href="Project.html" class="mobile-nav-link" onclick="toggleMenu()">Projects</a>
+        <a href="Blog.html" class="mobile-nav-link active" onclick="toggleMenu()">Blog</a>
+        <a href="Testimonials.html" class="mobile-nav-link" onclick="toggleMenu()">Testimonials</a>
+        <a href="Contact.html" class="mobile-nav-link" onclick="toggleMenu()">Contact</a>
+    </div>
+
+    <div class="app-container">
+         <header class="header">
+            <button class="hamburger" id="hamburgerBtn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <a href="prism_why_us.html" class="logo">SANTI</a>
+
+            <nav class="desktop-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="About.html" class="nav-link">About</a>
+                <a href="Project.html" class="nav-link">Projects</a>
+                <a href="Blog.html" class="nav-link active">Blog</a>
+                <a href="Testimonials.html" class="nav-link">Testimonials</a>
+                <a href="Contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-right">
+                <div class="call-icon">
+                    <svg viewBox="0 0 24 24" fill="#cc3e35" width="16" height="16">
+                        <path
+                            d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" />
+                    </svg>
+                </div>
+                <div class="call-info">
+                    <span class="call-label">Call Us</span>
+                    <span class="call-number">+91 123456789</span>
+                </div>
+            </div>
+        </header>
+        <main class="main" id="main-content">
+            <!-- LEFT PANEL: Hero & Grid -->
+            <section class="content-left">
+                <div class="hero-box">
+                    <h1 class="hero-title">
+                        <span class="blue">Construction</span>
+                        <span class="green">Insights & Building Tips</span>
+                    </h1>
+                    <p class="hero-sub">Construction Trends, Tips & Project Insights</p>
+                </div>
+
+                <div class="blog-grid-scroll">
+                    <div class="grid-layout">
+                        <!-- Blog 1 -->
+                        <div class="blog-card blog-1">
+                            <div class="card-info">
+                                <div class="card-meta">
+                                    <span class="card-tag">Structural Engineering</span>
+                                    <span class="card-date">Oct 12, 2025 • 5 min read</span>
+                                </div>
+
+                                <div class="card-heading">Steel and Sky</div>
+
+                                <div class="card-author">By Prism Editorial</div>
+                            </div>
+                        </div>
+                        <!-- Blog 2 -->
+                        <div class="blog-card blog-2">
+                            <div class="card-info">
+                                <div class="card-meta">
+                                    <span class="card-tag">Structural Engineering</span>
+                                    <span class="card-date">Oct 12, 2025 • 5 min read</span>
+                                </div>
+
+                                <div class="card-heading">Steel and Sky</div>
+
+                                <div class="card-author">By Prism Editorial</div>
+                            </div>
+                        </div>
+                        <!-- Blog 3 -->
+                        <div class="blog-card blog-3">
+                            <div class="card-info">
+                                <div class="card-meta">
+                                    <span class="card-tag">Structural Engineering</span>
+                                    <span class="card-date">Oct 12, 2025 • 5 min read</span>
+                                </div>
+
+                                <div class="card-heading">Steel and Sky</div>
+
+                                <div class="card-author">By Prism Editorial</div>
+                            </div>
+                        </div>
+                        <!-- Blog 4 -->
+                        <div class="blog-card blog-4">
+                            <div class="card-info">
+                                <div class="card-meta">
+                                    <span class="card-tag">Structural Engineering</span>
+                                    <span class="card-date">Oct 12, 2025 • 5 min read</span>
+                                </div>
+
+                                <div class="card-heading">Steel and Sky</div>
+
+                                <div class="card-author">By Prism Editorial</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: Sidebar -->
+            <aside class="sidebar">
+                <div class="recent-header">Recent Blogs</div>
+                <div class="recent-scroll">
+                    <a href="#" class="recent-post">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=150&auto=format&fit=crop"
+                            class="post-thumb" alt="">
+                        <div class="post-content">
+                            <p class="post-title">Construction Trends & Guides</p>
+                            <p class="post-meta">Oct 10, 2025 • 4 min read</p>
+                        </div>
+                    </a>
+                    <a href="#" class="recent-post">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=150&auto=format&fit=crop"
+                            class="post-thumb" alt="">
+                        <div class="post-content">
+                            <p class="post-title">Construction Trends & Guides</p>
+                            <p class="post-meta">Oct 10, 2025 • 4 min read</p>
+                        </div>
+                    </a>
+                    <a href="#" class="recent-post">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=150&auto=format&fit=crop"
+                            class="post-thumb" alt="">
+                        <div class="post-content">
+                            <p class="post-title">Construction Trends & Guides</p>
+                            <p class="post-meta">Oct 10, 2025 • 4 min read</p>
+                        </div>
+                    </a>
+                    <a href="#" class="recent-post">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=150&auto=format&fit=crop"
+                            class="post-thumb" alt="">
+                        <div class="post-content">
+                            <p class="post-title">Construction Trends & Guides</p>
+                            <p class="post-meta">Oct 10, 2025 • 4 min read</p>
+                        </div>
+                    </a>
+                    <a href="#" class="recent-post">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=150&auto=format&fit=crop"
+                            class="post-thumb" alt="">
+                        <div class="post-content">
+                            <p class="post-title">Construction Trends & Guides</p>
+                            <p class="post-meta">Oct 10, 2025 • 4 min read</p>
+                        </div>
+                    </a>
+                    <a href="#" class="recent-post">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=150&auto=format&fit=crop"
+                            class="post-thumb" alt="">
+                        <div class="post-content">
+                            <p class="post-title">Construction Trends & Guides</p>
+                            <p class="post-meta">Oct 10, 2025 • 4 min read</p>
+                        </div>
+                    </a>
+                </div>
+            </aside>
+        </main>
+
+        <!-- Footer -->
+    <footer class="footer-content bg-white border-t border-slate-100 py-6 lg:py-8 flex-shrink-0 mt-auto">
+        <div
+            class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row md:items-center md:justify-between text-slate-400 text-[11px] lg:text-xs font-medium">
+
+            <!-- LEFT -->
+            <p class="text-center md:text-left">
+                Copyright 2026 @ Construction
+            </p>
+
+            <!-- CENTER (Social Icons) -->
+            <div class="flex justify-center gap-4 mt-4 md:mt-0 order-2 md:order-2">
+                <a href="#" class="footer-icon">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="footer-icon">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="footer-icon">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" class="footer-icon">
+                    <i class="fab fa-twitter"></i>
+                </a>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="flex flex-col items-center md:flex-row md:space-x-8 mt-4 md:mt-0 order-2 md:order-3">
+                <a href="#" class="hover:text-slate-900 transition">Privacy Policy</a>
+                <a href="#" class="hover:text-slate-900 transition">Terms of Service</a>
+            </div>
+
+        </div>
+    </footer>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('hamburgerBtn');
+            menu.classList.toggle('open');
+            btn.classList.toggle('open');
+            if (window.innerWidth <= 1024) {
+                document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : 'auto';
+            }
+        }
+
+        function handleResize() {
+            if (window.innerWidth > 1024) {
+                document.body.style.overflow = 'hidden';
+                document.getElementById('mobileMenu').classList.remove('open');
+                document.getElementById('hamburgerBtn').classList.remove('open');
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        window.addEventListener('resize', handleResize);
+        handleResize();
+    </script>
+
+</body>
+
+</html>

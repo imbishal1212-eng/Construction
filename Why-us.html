@@ -1,0 +1,1544 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Us - Prism Construction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --green-prism: #16a34a;
+            --blue-prism: #0558ab;
+            --blue-pkg: #308ce8;
+            --orange-prism: #f59e0b;
+            --red-nav: #cc3e35;
+            --bg-gradient: linear-gradient(244.9deg, #ffffb7 0%, #f4fcff 46.63%, #ffffff 69.71%);
+            --border-light: #e5e7eb;
+            --new-grey: #5a5a5a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* DEFAULT: SCROLLABLE (Mobile/Tablet) */
+        html,
+        body {
+            width: 100%;
+            font-family: "Manrope", sans-serif;
+            background: var(--bg-gradient);
+            scroll-behavior: smooth;
+        }
+
+        /* Button class */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 220px;
+            height: 56px;
+            padding: 0 28px;
+            white-space: nowrap;
+            border-radius: 4px;
+            font-family: var(--font-secondary);
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .cta-buttons {
+            align-items: stretch;
+        }
+
+        /* one central cta */
+        .cta-center {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        @media (min-width: 640px) {
+            .cta-buttons {
+                align-items: center;
+            }
+        }
+
+        .btn-md {
+            min-width: 320px;
+            width: 220px;
+            height: 56px;
+        }
+
+        .btn-lg {
+            width: 260px;
+            height: 60px;
+        }
+
+        @media (max-width: 1024px) {
+            .btn {
+                min-width: 240px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .btn {
+                width: 100%;
+                height: 52px;
+            }
+        }
+
+        .btn-primary {
+            background-color: #0558ab;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #071aa4;
+        }
+        
+        .btn-green {
+            background-color: var(--green-prism);
+            color: #ffffff;
+        }
+
+        .btn-green:hover {
+            background-color: #15803d;
+        }
+
+        .btn-icon {
+            margin-left: 12px;
+            font-size: 12px;
+        }
+
+        .btn-dark {
+            background-color: #333333;
+            color: #ffffff;
+        }
+
+        .btn-dark:hover {
+            background-color: #000000;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* WEB SPECIFIC: NON-SCROLLABLE (Desktop) */
+        @media (min-width: 1025px) {
+            html,
+            body {
+                height: 100%;
+                overflow: hidden;
+            }
+
+            .app-container {
+                height: 100vh;
+                overflow: hidden;
+            }
+        }
+
+        /* --- Header: Sticky on all devices --- */
+        .header {
+            height: 62px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f3f4f6;
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: 500;
+            width: 80px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Desktop Nav - Hidden on mobile */
+        .desktop-nav {
+            display: none;
+        }
+
+        @media (min-width: 1025px) {
+            .desktop-nav {
+                display: flex;
+                gap: 30px;
+            }
+
+            .nav-link {
+                text-decoration: none;
+                color: #000;
+                font-size: 16px;
+                font-weight: 500;
+                white-space: nowrap;
+            }
+
+            .nav-link.active {
+                color: var(--red-nav);
+            }
+
+            .nav-link:hover {
+                color: var(--red-nav);
+            }
+
+            .hamburger {
+                display: none !important;
+            }
+        }
+
+        /* Hamburger Icon */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            z-index: 1100;
+            background: transparent;
+            border: none;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: #000;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 1050;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            transform: translateY(-100%);
+            transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+            font-family: "Manrope", sans-serif;
+        }
+
+        .mobile-menu.open {
+            transform: translateY(0);
+        }
+
+        .menu-close-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 50%;
+            font-size: 18px;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu.open~.mobile-bottom-nav {
+            display: none;
+        }
+
+        /* Mobile Bottom Nav */
+        .mobile-bottom-nav {
+            display: none;
+        }
+
+        @media (max-width: 1023px) {
+            .mobile-bottom-nav {
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: calc(100% - 32px);
+                max-width: 500px;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-around;
+                padding: 14px;
+                border-radius: 16px;
+                background: rgba(5, 88, 171, 0.08);
+                backdrop-filter: blur(14px) saturate(140%);
+                -webkit-backdrop-filter: blur(14px) saturate(140%);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+                border: 1px solid rgba(255, 255, 255, 0.25);
+                z-index: 99;
+            }
+        }
+
+        .menu-close-btn:hover {
+            background: rgba(0, 0, 0, 0.1);
+            transform: rotate(90deg);
+        }
+
+        .mobile-menu.open {
+            transform: translateY(0);
+        }
+
+        .mobile-nav-link {
+            font-size: 24px;
+            font-weight: 600;
+            color: #000;
+            text-decoration: none;
+            padding: 10px 20px;
+        }
+
+        .mobile-nav-link.active {
+            color: var(--red-nav);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .call-icon {
+            width: 28px;
+            height: 28px;
+            background: #e2e8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .call-info {
+            line-height: 1.1;
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .logo {
+                width: 100px;
+                font-size: 20px;
+            }
+
+            .call-info {
+                display: block;
+            }
+
+            .call-label {
+                font-size: 11px;
+                font-weight: 500;
+                display: block;
+            }
+
+            .call-number {
+                font-size: 12px;
+                font-weight: 600;
+                color: var(--orange-prism);
+            }
+        }
+
+        /* --- Main Content --- */
+        .main {
+            flex: 1;
+            padding: 20px 5%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (max-width: 1024px) {
+            .main {
+                padding-bottom: 10px;
+                overflow: visible;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .main {
+                overflow: hidden;
+                padding-bottom: 10px;
+            }
+        }
+
+        .hero {
+            margin-bottom: 15px;
+            flex-shrink: 0;
+        }
+
+        .hero-title {
+            font-size: 36px;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        .hero-title .green {
+            color: var(--green-prism);
+        }
+
+        .hero-title .blue {
+            color: var(--blue-prism);
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            font-weight: 300;
+            margin-top: 5px;
+            color: #444;
+        }
+
+        @media (min-width: 768px) {
+            .hero-title {
+                font-size: 52px;
+            }
+
+            .hero-desc {
+                font-size: 18px;
+            }
+        }
+
+        /* --- Tab Switcher --- */
+        .tab-row {
+            display: flex;
+            justify-content: center;
+            margin: 10px 0 20px 0;
+        }
+
+        @media (min-width: 1025px) {
+            .tab-row {
+                justify-content: flex-start;
+            }
+        }
+
+        .tabs {
+            background: #d1d5db;
+            border-radius: 8px;
+            padding: 4px;
+            display: flex;
+            gap: 4px;
+        }
+
+        .tab-btn {
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            background: var(--blue-prism);
+            color: #ffffff;
+            font-weight: 400;
+        }
+
+        .content-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        @media (min-width: 1025px) {
+            .content-body {
+                flex-direction: row;
+                gap: 30px;
+                margin-right: 180px;
+                overflow-y: auto;
+            }
+        }
+
+        /* --- View Management --- */
+        .view-pane {
+            flex: 1;
+            display: none;
+            flex-direction: column;
+        }
+
+        .view-pane.active {
+            display: flex;
+        }
+
+        /* --- Packages Grid --- */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding-bottom: 20px;
+        }
+
+        @media (min-width: 640px) {
+            .packages-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .packages-grid {
+                grid-template-columns: repeat(4, 1fr);
+                padding-bottom: 0;
+            }
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .card.recommended {
+            border: 2px solid rgba(48, 140, 232, 0.2);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .rec-banner {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--blue-prism);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 0 0 0 8px;
+            text-transform: uppercase;
+        }
+
+        .card-name {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .card-price {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: baseline;
+        }
+
+        .card-price span {
+            font-size: 13px;
+            color: var(--new-grey);
+            font-weight: 500;
+            margin-left: 4px;
+        }
+
+        .specs {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .spec-item {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .spec-icon {
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue-pkg);
+            flex-shrink: 0;
+            font-size: 24px;
+        }
+
+        .spec-info {
+            line-height: 1.3;
+        }
+
+        .spec-label {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--new-grey);
+            text-transform: uppercase;
+            font-family: 'Inter';
+            letter-spacing: 0.5px;
+        }
+
+        .spec-value {
+            font-size: 14px;
+            font-weight: 500;
+            color: #111418;
+        }
+
+        .card-footer {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #f3f4f6;
+        }
+
+        .maint-text {
+            font-size: 12px;
+            font-weight: 400;
+            color: var(--new-grey);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        /* UPDATED: Hover effect for More Details buttons */
+        .btn-card {
+            width: 100%;
+            height: 42px;
+            border: 1px solid var(--blue-pkg);
+            background: transparent;
+            color: var(--blue-pkg);
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-card:hover {
+            border-color: #034687; /* Deeper blue than var(--blue-pkg) */
+            color: #034687;
+            background: rgba(48, 140, 232, 0.04);
+        }
+
+        /* Hover effect specifically for Recommended button (which is filled) */
+        .recommended .btn-card:hover {
+            background: #034687 !important; /* Deeper blue for filled button */
+            border-color: #034687;
+            color: #fff;
+        }
+
+        .recommended .btn-card {
+            background: var(--blue-prism);
+            color: #fff;
+            border: none;
+        }
+
+        /* --- Comparison Table --- */
+        .table-wrap {
+            background: #fff;
+            border: 1px solid #d1d5db;
+            border-radius: 12px;
+            overflow-x: auto;
+            flex: 1;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+        .comp-table th {
+            padding: 14px 20px;
+            text-align: left;
+            font-size: 13px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .th-prism {
+            background: #f0fdf4;
+            border-bottom: 2px solid var(--green-prism) !important;
+            text-align: center !important;
+        }
+
+        .comp-table td {
+            padding: 10px 20px;
+            border-bottom: 1px solid #f9fafb;
+            font-size: 14px;
+        }
+
+        .td-prism {
+            background: #f0fdf4;
+            font-weight: 400;
+        }
+
+        .td-industry {
+            color: #6b7280;
+            text-align: start;
+        }
+
+        .td-points {
+            font-weight: 700;
+            color: var(--blue-prism);
+            text-transform: uppercase;
+            font-size: 12px;
+            width: 25%;
+        }
+
+        .icon-circ {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+
+        .chk {
+            border: 2px solid var(--green-prism);
+            color: var(--green-prism);
+        }
+
+        .crs {
+            border: 2px solid #ef4444;
+            color: #ef4444;
+        }
+
+        .wrn {
+            border: 2px solid #f59e0b;
+            color: #f59e0b;
+        }
+
+        .footnote {
+            font-size: 10px;
+            font-weight: 500;
+            color: var(--new-grey);
+            text-align: center;
+            margin: 15px 0;
+            letter-spacing: 0.5px;
+            padding: 0 10px;
+        }
+
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 32px);
+            max-width: 500px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-around;
+            padding: 14px;
+            border-radius: 16px;
+            background: rgba(5, 88, 171, 0.08);
+            backdrop-filter: blur(14px) saturate(140%);
+            -webkit-backdrop-filter: blur(14px) saturate(140%);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            z-index: 2000;
+        }
+
+        @media (min-width: 1025px) {
+            .mobile-bottom-nav {
+                position: fixed;
+                top: 50%;
+                left: auto;
+                right: 40px;
+                transform: translateY(-50%);
+                width: 180px;
+                flex-direction: column;
+                justify-content: center;
+                gap: 70px;
+                background: transparent;
+                backdrop-filter: none;
+                border: none;
+                box-shadow: none;
+            }
+        }
+
+        .side-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #6b7280;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        @media (min-width: 1025px) {
+            .side-item {
+                flex-direction: row;
+                font-size: 20px;
+                gap: 12px;
+                color: #000;
+            }
+
+            .side-item:hover {
+                color: var(--red-nav);
+            }
+        }
+
+        .side-item.active {
+            color: var(--red-nav);
+        }
+
+        .svg-icon {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+
+        @media (min-width: 1025px) {
+            .svg-icon {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        /* --- Bottom Actions --- */
+        .actions-row {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin: 20px 0 20px 0;
+        }
+
+        @media (min-width: 640px) {
+            .actions-row {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .actions-row {
+                margin-bottom: 10px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .footer-content {
+                padding-bottom: 100px !important;
+            }
+        }
+
+        .footer-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 16px;
+            transition: all 0.25s ease;
+        }
+
+        .footer-icon:hover {
+            background: #0f172a;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* --- CENTERED MODAL FORM (NON-SCROLLABLE & BRAND COLORS) --- */
+        .form-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            z-index: 5000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .form-modal {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 24px;
+            position: relative;
+            transform: translateX(-100vw);
+            transition: transform 0.65s cubic-bezier(0.19, 1, 0.22, 1);
+            box-shadow: 0 40px 80px -15px rgba(0,0,0,0.35);
+            padding: 35px;
+            overflow: hidden;
+            border-top: 6px solid var(--blue-prism);
+        }
+
+        .form-overlay.active .form-modal {
+            transform: translateX(0);
+        }
+
+        .close-form-btn-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid #f1f5f9;
+            transition: 0.2s;
+            color: #64748b;
+        }
+
+        .close-form-btn-modal:hover { background: #fee2e2; color: var(--red-nav); transform: rotate(90deg); }
+
+        .inp-field-modal {
+            width: 100%;
+            height: 50px;
+            background: #f8fafc;
+            border: 1.5px solid #f1f5f9;
+            border-radius: 10px;
+            padding: 0 16px;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .inp-field-modal:focus { border-color: var(--blue-prism); background: white; box-shadow: 0 0 0 4px rgba(5, 88, 171, 0.05); }
+
+        .label-text-modal {
+            font-size: 11px;
+            font-weight: 800;
+            color: #94a3b8;
+            margin-bottom: 6px;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Non-Scrollable Centered Form -->
+    <div class="form-overlay" id="projectFormOverlay" onclick="handleOverlayClick(event)">
+        <div class="form-modal" id="projectFormModal">
+            <button class="close-form-btn-modal" onclick="toggleProjectForm()">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="mb-6 text-center">
+                <h2 class="text-2xl font-black text-slate-900 tracking-tighter uppercase">Project <span class="text-[#0558ab]">Enquiry</span></h2>
+                <div class="h-1 w-12 bg-emerald-500 mx-auto mt-2 rounded-full"></div>
+            </div>
+
+            <form class="space-y-4" onsubmit="event.preventDefault(); toggleProjectForm();">
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="col-span-2">
+                        <label class="label-text-modal">Full Name</label>
+                        <input type="text" class="inp-field-modal" placeholder="Enter your name">
+                    </div>
+                    
+                    <div class="col-span-2">
+                        <label class="label-text-modal">Contact Number</label>
+                        <div class="flex gap-2">
+                            <div class="bg-[#f8fafc] border border-[#f1f5f9] px-3 flex items-center rounded-lg text-[10px] font-black text-slate-400">IN +91</div>
+                            <input type="tel" class="inp-field-modal flex-1" placeholder="Phone number">
+                        </div>
+                    </div>
+
+                    <div class="col-span-1">
+                        <label class="label-text-modal">Plot Location</label>
+                        <input type="text" class="inp-field-modal" placeholder="City">
+                    </div>
+
+                    <div class="col-span-1">
+                        <label class="label-text-modal">Package Tier</label>
+                        <select class="inp-field-modal appearance-none cursor-pointer">
+                            <option value="essential">Essential</option>
+                            <option value="premier">Premier</option>
+                            <option value="infinia">Infinia</option>
+                            <option value="pinnacle">Pinnacle</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full h-12 bg-[#0558ab] text-white font-bold rounded-lg shadow-xl hover:bg-emerald-600 transition-all flex items-center justify-center gap-3">
+                        SUBMIT DETAILS <i class="fas fa-arrow-right text-[10px]"></i>
+                    </button>
+                    <p class="text-center text-[9px] text-slate-400 mt-4 font-black uppercase tracking-widest">Our engineers will call you within 24 hours</p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="menu-close-btn" onclick="toggleMenu()">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="index.html" class="mobile-nav-link" onclick="toggleMenu()">Home</a>
+        <a href="About.html" class="mobile-nav-link" onclick="toggleMenu()">About</a>
+        <a href="Project.html" class="mobile-nav-link" onclick="toggleMenu()">Projects</a>
+        <a href="Blog.html" class="mobile-nav-link" onclick="toggleMenu()">Blog</a>
+        <a href="Testimonials.html" class="mobile-nav-link" onclick="toggleMenu()">Testimonials</a>
+        <a href="Contact.html" class="mobile-nav-link" onclick="toggleMenu()">Contact</a>
+    </div>
+
+    <div class="app-container">
+        <header class="header">
+            <button class="hamburger" id="hamburgerBtn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <a href="prism_why_us.html" class="logo">SANTI</a>
+
+            <nav class="desktop-nav">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="About.html" class="nav-link">About</a>
+                <a href="Project.html" class="nav-link">Projects</a>
+                <a href="Blog.html" class="nav-link">Blog</a>
+                <a href="Testimonials.html" class="nav-link">Testimonials</a>
+                <a href="Contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-right">
+                <div class="call-icon">
+                    <svg viewBox="0 0 24 24" fill="#cc3e35" width="16" height="16">
+                        <path
+                            d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" />
+                    </svg>
+                </div>
+                <div class="call-info">
+                    <span class="call-label">Call Us</span>
+                    <span class="call-number">+91 123456789</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <div class="hero">
+                <h1 class="hero-title"><span class="green">Why</span> <span class="blue">Choose Prism</span></h1>
+                <p class="hero-desc">Comparing our standards and transparent pricing packages.</p>
+            </div>
+
+            <div class="tab-row">
+                <div class="tabs">
+                    <button class="tab-btn" id="btn-std" onclick="switchView('standard')">The Standard</button>
+                    <button class="tab-btn active" id="btn-pkg" onclick="switchView('packages')">Our Packages</button>
+                </div>
+            </div>
+
+            <div class="content-body">
+                <!-- OUR PACKAGES VIEW -->
+                <div id="packages-view" class="view-pane active">
+                    <div class="packages-grid">
+                        <div class="card">
+                            <div class="card-name">Essential Package</div>
+                            <div class="card-price">₹1,854 <span>/sqft</span></div>
+                            <div class="specs">
+                                <div class="spec-item">
+                                    <div class="spec-icon">⚒</div>
+                                    <div class="spec-info"><span class="spec-label">Steel</span>
+                                        <div class="spec-value">JSW / Vizag Steel</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🧱</div>
+                                    <div class="spec-info"><span class="spec-label">Cement</span>
+                                        <div class="spec-value">Ultratech Cement</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🛁</div>
+                                    <div class="spec-info"><span class="spec-label">Bathroom</span>
+                                        <div class="spec-value">Standard Bathroom</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🚪</div>
+                                    <div class="spec-info"><span class="spec-label">Doors & Windows</span>
+                                        <div class="spec-value">Hardwood Doors</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🚰</div>
+                                    <div class="spec-info"><span class="spec-label">Tank Capacity</span>
+                                        <div class="spec-value">500L Tank</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">⚡</div>
+                                    <div class="spec-info"><span class="spec-label">Electrical</span>
+                                        <div class="spec-value">Standard Electrical</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🎨</div>
+                                    <div class="spec-info"><span class="spec-label">Paints</span>
+                                        <div class="spec-value">Asian Paints</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <div class="maint-text">✓ 5 Years Maintenance</div>
+                                <a href="http://127.0.0.1:5500/Compare_packages%20copy.html" class="btn-card">More Details</a>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-name">Premier Package</div>
+                            <div class="card-price">₹2,145 <span>/sqft</span></div>
+                            <div class="specs">
+                                <div class="spec-item">
+                                    <div class="spec-icon">⚒</div>
+                                    <div class="spec-info"><span class="spec-label">Steel</span>
+                                        <div class="spec-value">JSW / Tata Steel</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🧱</div>
+                                    <div class="spec-info"><span class="spec-label">Cement</span>
+                                        <div class="spec-value">Ambuja / Ultratech</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🛁</div>
+                                    <div class="spec-info"><span class="spec-label">Bathroom</span>
+                                        <div class="spec-value">Jaquar Bathroom</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🚪</div>
+                                    <div class="spec-info"><span class="spec-label">Doors & Windows</span>
+                                        <div class="spec-value">Teakwood Doors</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🚰</div>
+                                    <div class="spec-info"><span class="spec-label">Tank Capacity</span>
+                                        <div class="spec-value">1000L Tank</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">⚡</div>
+                                    <div class="spec-info"><span class="spec-label">Electrical</span>
+                                        <div class="spec-value">Finolex Electrical</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🎨</div>
+                                    <div class="spec-info"><span class="spec-label">Paints</span>
+                                        <div class="spec-value">Berger Paints</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <div class="maint-text">✓ 5 Years Maintenance</div>
+                                <a href="http://127.0.0.1:5500/Compare_packages%20copy.html" class="btn-card">More Details</a>
+                            </div>
+                        </div>
+
+                        <div class="card recommended">
+                            <div class="rec-banner">Recommended</div>
+                            <div class="card-name">Infinia Package</div>
+                            <div class="card-price">₹2,450 <span>/sqft</span></div>
+                            <div class="specs">
+                                <div class="spec-item">
+                                    <div class="spec-icon">⚒</div>
+                                    <div class="spec-info"><span class="spec-label">Steel</span>
+                                        <div class="spec-value">Tata Tiscon Steel</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🧱</div>
+                                    <div class="spec-info"><span class="spec-label">Cement</span>
+                                        <div class="spec-value">ACC Gold Cement</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🛁</div>
+                                    <div class="spec-info"><span class="spec-label">Bathroom</span>
+                                        <div class="spec-value">Kohler Bathroom</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🚪</div>
+                                    <div class="spec-info"><span class="spec-label">Doors & Windows</span>
+                                        <div class="spec-value">Premium Teak Doors</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🚰</div>
+                                    <div class="spec-info"><span class="spec-label">Tank Capacity</span>
+                                        <div class="spec-value">1500L Tank</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">⚡</div>
+                                    <div class="spec-info"><span class="spec-label">Electrical</span>
+                                        <div class="spec-value">Havells Electrical</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🎨</div>
+                                    <div class="spec-info"><span class="spec-label">Paints</span>
+                                        <div class="spec-value">Dulux Paints</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <div class="maint-text" style="color: var(--blue-pkg);">✓ 10 Years Maintenance</div>
+                                <a href="Compare_packages copy.html" class="btn-card"
+                                    style="background: var(--blue-prism); border: none; color: white;">More
+                                    Details</a>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-name">Pinnacle Package</div>
+                            <div class="card-price">₹2,890 <span>/sqft</span></div>
+                            <div class="specs">
+                                <div class="spec-item">
+                                    <div class="spec-icon">⚒</div>
+                                    <div class="spec-info"><span class="spec-label">Steel</span>
+                                        <div class="spec-value">Indus / Tata Steel</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🧱</div>
+                                    <div class="spec-info"><span class="spec-label">Cement</span>
+                                        <div class="spec-value">Lafarge Cement</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🛁</div>
+                                    <div class="spec-info"><span class="spec-label">Bathroom</span>
+                                        <div class="spec-value">Toto / Grohe Bathroom</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🚪</div>
+                                    <div class="spec-info"><span class="spec-label">Doors & Windows</span>
+                                        <div class="spec-value">Designer Luxury Doors</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🚰</div>
+                                    <div class="spec-info"><span class="spec-label">Tank Capacity</span>
+                                        <div class="spec-value">2000L Tank</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">⚡</div>
+                                    <div class="spec-info"><span class="spec-label">Electrical</span>
+                                        <div class="spec-value">Schneider Electrical</div>
+                                    </div>
+                                </div>
+                                <div class="spec-item">
+                                    <div class="spec-icon">🎨</div>
+                                    <div class="spec-info"><span class="spec-label">Paints</span>
+                                        <div class="spec-value">Premium Paints</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <div class="maint-text">✓ 10 Years Maintenance</div>
+                                <a href="Compare_packages copy.html" class="btn-card">More Details</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="actions-row">
+                        <a href="Compare_packages copy.html" class="btn btn-primary btn-md">
+                            <svg viewBox="0 0 24 24" fill="white" width="16" height="16" class="mr-2">
+                                <path
+                                    d="M14,2H6C4.89,2 4,2.89 4,4V20C4,21.11 4.89,22 6,22H18C19.11,22 20,21.11 20,20V8L14,2M18,20H6V4H13V9H18V20Z" />
+                            </svg>
+                            Compare All Packages
+                        </a>
+                        <button onclick="toggleProjectForm()" class="btn btn-green btn-md">
+                            <i class="fas fa-tools mr-2"></i>
+                            Start My Construction
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STANDARD VIEW -->
+                <div id="standard-view" class="view-pane">
+                    <div class="table-wrap">
+                        <table class="comp-table">
+                            <thead>
+                                <tr>
+                                    <th class="td-points">Comparison Points</th>
+                                    <th class="th-prism">PRISM Advantage</th>
+                                    <th style="text-align: center; color: var(--blue-prism);">Industry Standard</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="td-points">Warranty</td>
+                                    <td class="td-prism"><span class="icon-circ chk">✓</span> 20-Year Structural &
+                                        10-Year Maintenance</td>
+                                    <td class="td-industry"><span class="icon-circ crs">✕</span> Limited or No Warranty
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="td-points">Transparency</td>
+                                    <td class="td-prism"><span class="icon-circ chk">✓</span> 100% Transparent Pricing &
+                                        Process</td>
+                                    <td class="td-industry"><span class="icon-circ wrn">!</span> Hidden Costs, Unclear
+                                        Quotes</td>
+                                </tr>
+                                <tr>
+                                    <td class="td-points">Timelines</td>
+                                    <td class="td-prism"><span class="icon-circ chk">✓</span> Fixed Timelines with
+                                        Penalty Clauses</td>
+                                    <td class="td-industry"><span class="icon-circ crs">✕</span> Uncertain Completion
+                                        Dates</td>
+                                </tr>
+                                <tr>
+                                    <td class="td-points">Quality Assurance</td>
+                                    <td class="td-prism"><span class="icon-circ chk">✓</span> Branded Materials &
+                                        On-Site Checks</td>
+                                    <td class="td-industry"><span class="icon-circ wrn">!</span> Variable Material
+                                        Quality</td>
+                                </tr>
+                                <tr>
+                                    <td class="td-points">Design Customization</td>
+                                    <td class="td-prism"><span class="icon-circ chk">✓</span> Tailored to Your Lifestyle
+                                    </td>
+                                    <td class="td-industry"><span class="icon-circ crs">✕</span> One-Size-Fits-All Plans
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="td-points">Construction Updates</td>
+                                    <td class="td-prism"><span class="icon-circ chk">✓</span> Real-Time Tracking
+                                        Dashboard</td>
+                                    <td class="td-industry"><span class="icon-circ wrn">!</span> Minimal or No
+                                        Visibility</td>
+                                </tr>
+                                <tr>
+                                    <td class="td-points">Post-Delivery Support</td>
+                                    <td class="td-prism"><span class="icon-circ chk">✓</span> Long-Term Care Plans</td>
+                                    <td class="td-industry"><span class="icon-circ crs">✕</span> Relationship Ends After
+                                        Handover</td>
+                                </tr>
+                                <tr>
+                                    <td class="td-points">Team Expertise</td>
+                                    <td class="td-prism"><span class="icon-circ chk">✓</span> In-House Architects &
+                                        Engineers</td>
+                                    <td class="td-industry"><span class="icon-circ wrn">!</span> Often Outsourced Teams
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="td-points">Pricing</td>
+                                    <td class="td-prism"><span class="icon-circ chk">✓</span> Fixed Cost — No Surprises
+                                    </td>
+                                    <td class="td-industry"><span class="icon-circ crs">✕</span> Cost Overruns Common
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="td-points">Customer Experience</td>
+                                    <td class="td-prism"><span class="icon-circ chk">✓</span> End-to-End Guided Journey
+                                    </td>
+                                    <td class="td-industry"><span class="icon-circ wrn">!</span> Disjointed & Stressful
+                                        Process</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="footnote">*TERMS AND CONDITIONS APPLY TO ALL WARRANTY AND STRUCTURAL MAINTENANCE PLANS.
+                    </div>
+                    <div class="cta-center">
+                        <button onclick="toggleProjectForm()" class="btn btn-primary btn-md">Start Your Project with Prism</button>
+                    </div>
+                </div>
+
+                <!-- RESPONSIVE SIDEBAR / BOTTOM NAV -->
+                <aside class="mobile-bottom-nav">
+                    <a href="Why-us.html" class="side-item active">
+                        <svg class="svg-icon" viewBox="0 0 24 24">
+                            <path
+                                d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z" />
+                        </svg>
+                        <span>Why Us</span>
+                    </a>
+                    <a href="Process.html" class="side-item">
+                        <svg class="svg-icon" viewBox="0 0 24 24">
+                            <path
+                                d="M14,2H6C4.89,2,4,2.89,4,4V20C4,21.11,4.89,22,6,22H18C19.11,22,20,21.11,20,20V8L14,2M13,9V3.5L18.5,9H13M12,19V15H16V13H12V9H10V13H6V15H10V19H12Z" />
+                        </svg>
+                        <span>Process</span>
+                    </a>
+                    <a href="warranty.html" class="side-item">
+                        <svg class="svg-icon" viewBox="0 0 24 24">
+                            <path
+                                d="M10,17L5,12L6.41,10.58L10,14.17L17.59,6.58L19,8M12,2L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,2Z" />
+                        </svg>
+                        <span>Warranty</span>
+                    </a>
+                </aside>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer-content bg-white border-t border-slate-100 py-6 lg:py-8 flex-shrink-0 mt-auto">
+            <div
+                class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row md:items-center md:justify-between text-slate-400 text-[11px] lg:text-xs font-medium">
+
+                <!-- LEFT -->
+                <p class="text-center md:text-left">
+                    Copyright 2026 @ Construction
+                </p>
+
+                <!-- CENTER (Social Icons) -->
+                <div class="flex justify-center gap-4 mt-4 md:mt-0 order-2 md:order-2">
+                    <a href="#" class="footer-icon">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="footer-icon">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="footer-icon">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="footer-icon">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+
+                <!-- RIGHT -->
+                <div class="flex flex-col items-center md:flex-row md:space-x-8 mt-4 md:mt-0 order-2 md:order-3">
+                    <a href="#" class="hover:text-slate-900 transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-slate-900 transition">Terms of Service</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('hamburgerBtn');
+            const bottomNav = document.querySelector('.mobile-bottom-nav');
+
+            menu.classList.toggle('open');
+            btn.classList.toggle('open');
+
+            if (menu.classList.contains('open')) {
+                bottomNav.style.display = 'none';
+                document.body.style.overflow = 'hidden';
+            } else {
+                bottomNav.style.display = 'flex';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function switchView(view) {
+            const pkgView = document.getElementById('packages-view');
+            const stdView = document.getElementById('standard-view');
+            const btnPkg = document.getElementById('btn-pkg');
+            const btnStd = document.getElementById('btn-std');
+
+            if (view === 'packages') {
+                pkgView.classList.add('active');
+                stdView.classList.remove('active');
+                btnPkg.classList.add('active');
+                btnStd.classList.remove('active');
+                window.scrollTo(0, 0);
+            } else {
+                stdView.classList.add('active');
+                pkgView.classList.remove('active');
+                btnStd.classList.add('active');
+                btnPkg.classList.remove('active');
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function toggleProjectForm() {
+            const overlay = document.getElementById('projectFormOverlay');
+            overlay.classList.toggle('active');
+            
+            if (overlay.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                handleResize(); // Restore proper overflow state based on screen size
+            }
+        }
+
+        function handleOverlayClick(e) {
+            if (e.target.id === 'projectFormOverlay') {
+                toggleProjectForm();
+            }
+        }
+
+        function handleResize() {
+            if (window.innerWidth > 1024) {
+                document.body.style.overflow = 'hidden';
+                document.getElementById('mobileMenu').classList.remove('open');
+                document.getElementById('hamburgerBtn').classList.remove('open');
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        window.addEventListener('resize', handleResize);
+        window.onload = handleResize;
+    </script>
+
+</body>
+
+</html>

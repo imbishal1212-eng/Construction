@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Santi Construction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --green-prism: #16a34a;
+            --blue-prism: #0558ab;
+            --orange-prism: #f59e0b;
+            --dark-orange: #cc5500;
+            --red-nav: #cc3e35;
+            --btn-grey: #3e3e3e;
+            --header-bg: #f3f4f6;
+            --new-grey: #5a5a5a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* --- Global Layout --- */
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+            font-family: "Manrope", sans-serif;
+            background: #ffffff;
+            scroll-behavior: smooth;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* WEB: Allow scrolling for content pages like Policy */
+        @media (min-width: 1025px) {
+            body {
+                overflow: auto;
+            }
+
+            .app-container {
+                min-height: 100vh;
+                display: flex;
+            }
+        }
+
+        /* --- Header: Sticky on all devices --- */
+        .header {
+            height: 62px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--header-bg);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            flex-shrink: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0 5%;
+            }
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 800;
+            width: 100px;
+            color: #000;
+            text-decoration: none;
+        }
+
+        /* Desktop Navigation */
+        .desktop-nav {
+            display: none;
+        }
+
+        @media (min-width: 1025px) {
+            .desktop-nav {
+                display: flex;
+                gap: 30px;
+                align-items: center;
+            }
+
+            .nav-link {
+                text-decoration: none;
+                color: #000;
+                font-size: 16px;
+                font-weight: 500;
+                transition: color 0.2s;
+            }
+
+            .nav-link.active {
+                color: var(--red-nav);
+            }
+
+            .nav-link:hover {
+                color: var(--red-nav);
+            }
+
+            .hamburger {
+                display: none !important;
+            }
+        }
+
+        /* Hamburger Icon */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            z-index: 1100;
+            background: transparent;
+            border: none;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: #000;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 1050;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            transform: translateY(-100%);
+            transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+            font-family: "Manrope", sans-serif;
+        }
+
+        .mobile-menu.open {
+            transform: translateY(0);
+        }
+
+        .menu-close-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 50%;
+            font-size: 18px;
+            color: #000;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-nav-link {
+            font-size: 24px;
+            font-weight: 600;
+            color: #000;
+            text-decoration: none;
+        }
+
+        .mobile-nav-link.active {
+            color: var(--red-nav);
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .call-icon {
+            width: 28px;
+            height: 28px;
+            background: #fca5a533;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .call-info {
+            line-height: 1.2;
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .call-info {
+                display: block;
+            }
+        }
+
+        .call-label {
+            font-size: 11px;
+            font-weight: 500;
+            display: block;
+            text-align: left;
+        }
+
+        .call-number {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--orange-prism);
+        }
+
+        /* --- Footer Styles --- */
+        .footer-content {
+            background-color: white;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            padding: 24px 0;
+            flex-shrink: 0;
+            margin-top: auto;
+        }
+
+        .footer-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            font-size: 16px;
+            transition: all 0.25s ease;
+        }
+
+        .footer-icon:hover {
+            background: var(--blue-prism);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* --- Custom Styles for Policy Content --- */
+        .policy-main {
+            flex: 1;
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 20px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .policy-section {
+            margin-top: 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-pill {
+            width: 8px;
+            height: 32px;
+            background-color: var(--blue-prism);
+            border-radius: 9999px;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .policy-text {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #475569;
+        }
+
+        .policy-list {
+            list-style: none;
+            padding-left: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .policy-list li {
+            position: relative;
+            padding-left: 20px;
+            color: #475569;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        .policy-list li::before {
+            content: "•";
+            color: #475569;
+            font-size: 20px;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        .sub-heading {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-top: 16px;
+            margin-bottom: 4px;
+        }
+
+        .contact-box {
+            background-color: #f8fafc;
+            border: 1px solid #f1f5f9;
+            border-radius: 16px;
+            padding: 40px;
+            margin-top: 60px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+            margin-top: 32px;
+        }
+
+        @media (min-width: 768px) {
+            .contact-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .contact-label {
+            font-size: 10px;
+            font-weight: 800;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .contact-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            line-height: 1.5;
+        }
+
+        .contact-value a {
+            color: var(--blue-prism);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .contact-value a:hover {
+            opacity: 0.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="menu-close-btn" onclick="toggleMenu()">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="index.html" class="mobile-nav-link" onclick="toggleMenu()">Home</a>
+        <a href="About.html" class="mobile-nav-link" onclick="toggleMenu()">About</a>
+        <a href="Project.html" class="mobile-nav-link" onclick="toggleMenu()">Projects</a>
+        <a href="Blog.html" class="mobile-nav-link" onclick="toggleMenu()">Blog</a>
+        <a href="Testimonials.html" class="mobile-nav-link" onclick="toggleMenu()">Testimonials</a>
+        <a href="Contact.html" class="mobile-nav-link" onclick="toggleMenu()">Contact</a>
+    </div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="header">
+            <button class="hamburger" id="hamburgerBtn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <a href="index.html" class="logo">SANTI</a>
+
+            <nav class="desktop-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="About.html" class="nav-link">About</a>
+                <a href="Project.html" class="nav-link">Projects</a>
+                <a href="Blog.html" class="nav-link">Blog</a>
+                <a href="Testimonials.html" class="nav-link">Testimonials</a>
+                <a href="Contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-right">
+                <div class="call-icon">
+                    <svg viewBox="0 0 24 24" fill="#cc3e35" width="16" height="16">
+                        <path
+                            d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" />
+                    </svg>
+                </div>
+                <div class="call-info">
+                    <span class="call-label">Call Us</span>
+                    <span class="call-number">+91 123456789</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="policy-main">
+            <!-- PAGE TITLE -->
+            <div>
+                <h1 class="text-4xl md:text-[44px] font-extrabold text-[#0f172a] tracking-tight leading-tight">Privacy Policy</h1>
+                <p class="text-slate-500 font-medium text-base mt-3">Santi [Hexadecimal Services Pvt. Ltd.]</p>
+            </div>
+
+            <!-- INTRO -->
+            <div class="policy-section mt-12">
+                <p class="policy-text">
+                    Santi respects your privacy and is committed to protecting it through compliance with this policy.
+                </p>
+                <p class="policy-text">
+                    This policy applies to information we collect: on this Website, in email, text, and other electronic messages between you and this Website, and through our facilitation services involving End Customers and Contractors.
+                </p>
+                <p class="policy-text">
+                    Please read this policy carefully to understand our policies and practices regarding your information and how we will treat it. By accessing or using this Website, you agree to this privacy policy.
+                </p>
+            </div>
+
+            <!-- SECTION 1 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">1. Information We Collect</h2>
+                </div>
+                <p class="policy-text">
+                    We may collect several types of information from and about users of our Website, including information by which you may be personally identified. These fall into the following categories:
+                </p>
+                
+                <h3 class="sub-heading">a. Information You Provide Voluntarily</h3>
+                <ul class="policy-list">
+                    <li>Full Name</li>
+                    <li>Email Address</li>
+                    <li>Phone Number</li>
+                    <li>Postal Address</li>
+                    <li>Property & Construction Requirement Details</li>
+                    <li>Budget and Financial Information</li>
+                    <li>Employment Information</li>
+                    <li>Resumes and Professional Details</li>
+                </ul>
+
+                <h3 class="sub-heading">b. Automatically Collected Information</h3>
+                <ul class="policy-list">
+                    <li>IP Address and Location Data</li>
+                    <li>Browser & Device Information</li>
+                    <li>Usage details (Navigation, time spent, clicks)</li>
+                    <li>Information from cookies and tracking</li>
+                </ul>
+
+                <h3 class="sub-heading">c. Third-Party Data Sources</h3>
+                <ul class="policy-list">
+                    <li>Marketing and Advertising Partners</li>
+                    <li>Background Verification Services</li>
+                    <li>Public Databases and Social Media Platforms</li>
+                </ul>
+            </div>
+
+            <!-- SECTION 2 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">2. Use of Information</h2>
+                </div>
+                <p class="policy-text">
+                    We use information that we collect about you or that you provide to us, including any personal information:
+                </p>
+                <ul class="policy-list">
+                    <li>To provide and manage the Santi services and platform functionality.</li>
+                    <li>To facilitate communication between End Customers and designated Contractors.</li>
+                    <li>To assist in construction financing, quality assurance, and real-time reporting.</li>
+                    <li>To analyze usage trends and improve our website's performance and design.</li>
+                    <li>To provide you with updates, newsletters, or promotional materials (where opted in).</li>
+                    <li>To ensure the safety and security of our platform and its users.</li>
+                    <li>To comply with legal obligations and prevent fraudulent activities.</li>
+                </ul>
+                <p class="policy-text mt-2 font-medium text-slate-800 bg-slate-50 p-4 rounded-lg border border-slate-100">
+                    <span class="font-bold">Note:</span> We do not sell your personal information to third parties for their own marketing purposes.
+                </p>
+            </div>
+
+            <!-- SECTION 3 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">3. Meta Ads and Tracking Technologies</h2>
+                </div>
+                <p class="policy-text">
+                    We use technologies like Cookies, Pixel Tags, and Meta Ads pixels to track user behavior and deliver relevant advertisements across our network.
+                </p>
+            </div>
+
+            <!-- SECTION 4 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">4. Consent and Tracking Tools</h2>
+                </div>
+                <p class="policy-text">
+                    We use several analytical and tracking tools to monitor the performance of our platform and deliver a personalized experience:
+                </p>
+                <ul class="policy-list">
+                    <li><span class="font-bold text-[#0f172a]">The Meta Pixel:</span> To measure ad effectiveness and understand user behavior on our platform.</li>
+                    <li><span class="font-bold text-[#0f172a]">Cookies and web beacons:</span> To store your preferences and identify you upon your return to our site.</li>
+                    <li><span class="font-bold text-[#0f172a]">Analytical tools:</span> Like Google Analytics, to gather anonymized data about your usage.</li>
+                    <li><span class="font-bold text-[#0f172a]">Cookies in physical stores/offline locations:</span> Used for tracking purposes where applicable.</li>
+                </ul>
+            </div>
+
+            <!-- SECTION 5 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">5. Data Retention and Storage</h2>
+                </div>
+                <p class="policy-text">
+                    We retain your personal information only for as long as is necessary for the purposes set out in this Privacy Policy.
+                </p>
+            </div>
+
+            <!-- SECTION 6 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">6. Disclosure of Information</h2>
+                </div>
+                <p class="policy-text">
+                    We may disclose information that we collect or you provide as described in this Privacy Policy:
+                </p>
+                <ul class="policy-list">
+                    <li>To our subsidiaries and affiliates.</li>
+                    <li>To contractors, service providers, and other third parties we use to support our business.</li>
+                    <li>To fulfill the purpose for which you provide it.</li>
+                    <li>For any other purpose disclosed by us when you provide the information.</li>
+                </ul>
+            </div>
+
+            <!-- SECTION 7 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">7. Data Security</h2>
+                </div>
+                <p class="policy-text">
+                    Santi uses industry-standard technical and organizational measures to protect your information against unauthorized access, loss, or misuse.
+                </p>
+            </div>
+
+            <!-- SECTION 8 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">8. International Data Transfers</h2>
+                </div>
+                <p class="policy-text">
+                    Your information, including Personal Data, may be transferred to—and maintained on—computers located outside of your state, province, country or other governmental jurisdiction.
+                </p>
+            </div>
+
+            <!-- SECTION 9 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">9. Sensitive Personal Data</h2>
+                </div>
+                <p class="policy-text">Sensitive Personal Data includes:</p>
+                <ul class="policy-list">
+                    <li>Account passwords</li>
+                    <li>Financial information (Bank account, credit card, debit card)</li>
+                    <li>Physical, physiological and mental health condition</li>
+                </ul>
+                <p class="policy-text mt-2">
+                    We do not collect sensitive personal data unless it is necessary for a specific service and provided with your explicit consent.
+                </p>
+            </div>
+
+            <!-- SECTION 10 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">10. Your Rights</h2>
+                </div>
+                <p class="policy-text">
+                    You have the right to access, update, or delete the personal information we have on you. You can do this by:
+                </p>
+                <ul class="policy-list">
+                    <li>Sending an email to contact@santi.com.</li>
+                    <li>Requesting a copy of your data.</li>
+                    <li>Updating your preferences in account settings.</li>
+                    <li>Requesting permanent deletion of your information.</li>
+                </ul>
+            </div>
+
+            <!-- SECTION 11 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">11. Children's Privacy</h2>
+                </div>
+                <p class="policy-text">
+                    Our platform is not intended for children under 18 years of age. We do not knowingly collect personal information from children under 18.
+                </p>
+            </div>
+
+            <!-- SECTION 12 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">12. Updates to This Policy</h2>
+                </div>
+                <p class="policy-text">
+                    We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last updated" date at the bottom.
+                </p>
+            </div>
+
+            <!-- SECTION 13 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">13. Grievance Officer</h2>
+                </div>
+                <p class="policy-text">
+                    If you have any questions or concerns regarding our Privacy Policy, please contact our Grievance Officer:
+                </p>
+                <ul class="policy-list">
+                    <li><span class="font-bold text-[#0f172a]">Name:</span> Mr. Rudreswar</li>
+                    <li><span class="font-bold text-[#0f172a]">Email:</span> contact@santi.com</li>
+                </ul>
+                <p class="policy-text mt-2">
+                    Santi will address your grievances within a period of one month from the date of receipt.
+                </p>
+            </div>
+
+            <!-- SECTION 14 -->
+            <div class="policy-section">
+                <div class="section-header">
+                    <div class="section-pill"></div>
+                    <h2 class="section-title">14. Data Protection Standards</h2>
+                </div>
+                <p class="policy-text">
+                    Santi follows applicable Indian data protection laws, including the Information Technology Act, 2000.
+                </p>
+                <ul class="policy-list">
+                    <li>We ensure reasonable security practices and procedures.</li>
+                    <li>Internal audits are conducted regularly for information security.</li>
+                    <li>Privacy by design is integrated into our platform's development.</li>
+                    <li>Data encryption and secure storage are our standard protocols.</li>
+                </ul>
+            </div>
+
+            <!-- SECTION 15 (CONTACT) -->
+            <div class="contact-box">
+                <div class="section-header">
+                    <h2 class="section-title">15. Contact Us</h2>
+                </div>
+                <p class="policy-text mt-2">
+                    For any further information or to exercise your rights under this policy, please contact us at:
+                </p>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <span class="contact-label">Email Support</span>
+                        <span class="contact-value"><a href="mailto:contact@santi.com">contact@santi.com</a></span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Phone Line</span>
+                        <span class="contact-value">+91 0123456789</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Headquarters</span>
+                        <span class="contact-value">Address: 2nd Floor, H.No: 2735, 16th Cross, 27th Main Rd, opp. to NIFT college, 1st Sector, HSR Layout, Bengaluru, Karnataka 560102</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="footer-content">
+            <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row md:items-center md:justify-between text-slate-500 text-[11px] lg:text-xs font-medium gap-4 md:gap-0">
+                
+                <!-- LEFT -->
+                <div class="flex flex-col md:flex-row items-center gap-2 md:gap-6 order-1">
+                    <a href="index.html" class="text-xl font-extrabold text-slate-900 tracking-tight">SANTI</a>
+                    <p class="text-center md:text-left">Copyright 2026 @ Construction</p>
+                </div>
+
+                <!-- CENTER (Social Icons) -->
+                <div class="flex justify-center gap-4 order-3 md:order-2">
+                    <a href="#" class="footer-icon"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="footer-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="footer-icon"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="footer-icon"><i class="fab fa-twitter"></i></a>
+                </div>
+
+                <!-- RIGHT -->
+                <div class="flex flex-col items-center md:flex-row md:space-x-8 gap-2 md:gap-0 order-2 md:order-3">
+                    <a href="Privacy-policy.html" class="text-[#cc3e35] font-bold transition">Privacy Policy</a>
+                    <a href="Cancellation-Refund.html" class=""hover:text-slate-900 transition>Terms of Service</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const btn = document.getElementById('hamburgerBtn');
+
+            menu.classList.toggle('open');
+            btn.classList.toggle('open');
+
+            if (menu.classList.contains('open')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        function handleResize() {
+            if (window.innerWidth > 1024) {
+                document.body.style.overflow = 'auto'; // Because it's a scrolling page
+                const menu = document.getElementById('mobileMenu');
+                const btn = document.getElementById('hamburgerBtn');
+                if(menu) menu.classList.remove('open');
+                if(btn) btn.classList.remove('open');
+            }
+        }
+
+        window.addEventListener('resize', handleResize);
+        handleResize();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects - Prism Construction</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green-prism: #16a34a;
+            --blue-prism: #0558ab;
+            --neon-light: #2bae5b;
+            --orange-prism: #f59e0b;
+            --red-nav: #cc3e35;
+            --btn-brown: #935a56;
+            --btn-hover: #893B36;
+            --bg-gradient: linear-gradient(244.9deg, rgba(255, 255, 183, 1) 0%, rgba(244, 252, 255, 1) 46.63%, rgba(255, 255, 255, 1) 69.71%);
+            --header-bg: #f3f4f6;
+            --new-grey: #5a5a5a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            font-family: "Manrope", sans-serif;
+            background: var(--bg-gradient);
+            background-repeat: no-repeat;
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* WEB: Strictly Non-Scrollable */
+        @media (min-width: 1025px) {
+            body { overflow: auto; }
+            .app-container { 
+                min-height: 100vh; 
+                display: flex;
+                grid-template-rows: 62px 1fr 57px; 
+            }
+        }
+
+        /* --- Header: Sticky on all devices --- */
+        .header {
+            height: 62px;
+            padding: 0 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--header-bg);
+            flex-shrink: 0;
+            position: sticky;
+            /* Sticky position */
+            top: 0;
+            /* Stick to top */
+            z-index: 1000;
+            /* Ensure it stays above content */
+        }
+        @media (max-width: 768px) { .header { padding: 0 5%; } }
+
+        .logo { font-size: 20px; font-weight: 500; width: 100px; color: #000; text-decoration: none; }
+        
+        .desktop-nav { display: none; }
+        @media (min-width: 1025px) {
+            .desktop-nav { display: flex; gap: 30px; align-items: center; }
+            .nav-link { text-decoration: none; color: #000; font-size: 16px; font-weight: 500; }
+            .nav-link.active { color: var(--red-nav); }
+            .hamburger {
+                display: none !important;
+            }
+        }
+
+        /* Hamburger Icon */
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            z-index: 1100;
+            background: transparent;
+            border: none;
+            padding: 5px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: #000;
+            transition: 0.3s;
+            border-radius: 2px;
+        }
+
+        .mobile-nav-link {
+            font-size: 24px;
+            font-weight: 600;
+            color: #000;
+            text-decoration: none;
+            padding: 10px 20px;
+        }
+
+        .mobile-nav-link.active {
+            color: var(--red-nav);
+        }
+
+        .hamburger.open span:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .hamburger.open span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.open span:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            z-index: 1050;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            transform: translateY(-100%);
+            transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+            font-family: "Manrope", sans-serif;
+        }
+
+        .menu-close-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(0, 0, 0, 0.05);
+            border-radius: 50%;
+
+            font-size: 18px;
+            color: #000;
+
+            border: none;
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu.open~.mobile-bottom-nav {
+            display: none;
+        }
+
+        .mobile-menu.open {
+            transform: translateY(0);
+        }
+        .mobile-nav-link { font-size: 24px; font-weight: 600; color: #000; text-decoration: none; }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .call-icon { width: 32px; height: 32px; background: #fca5a533; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .call-info { line-height: 1.1; display: none; } 
+        @media (min-width: 768px) { .call-info { display: block; } }
+        .call-label { font-size: 11px; font-weight: 500; display: block; text-align: right; }
+        .call-number { font-size: 13px; font-weight: 600; color: var(--orange-prism); }
+
+        /* --- Main Content --- */
+        .main {
+            flex: 1;
+            padding: 10px 48px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        @media (min-width: 1025px) {
+            .main { 
+                justify-content: center;
+                padding: 10px 48px 25px;
+            }
+        }
+
+        .view-pane { display: none; flex-direction: column; height: 100%; animation: fadeIn 0.4s ease forwards; }
+        .view-pane.active { display: flex; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Hero Section --- */
+        .hero { 
+            margin-bottom: clamp(10px, 2.5vh, 25px);
+            flex-shrink: 0;
+        }
+        .hero-title { 
+            font-size: clamp(32px, 6vh, 56px); 
+            font-weight: 700; 
+            line-height: 1.1;
+            text-align: center;
+        }
+        .text-green { color: var(--green-prism); }
+        .text-blue { color: var(--blue-prism); }
+        .hero-desc { 
+            font-size: clamp(12px, 2.2vh, 20px); 
+            font-weight: 300; 
+            color: #000; 
+            line-height: 1.35;
+            margin-top: 8px; 
+            text-align: center;
+        }
+       
+
+        /* --- Grid Layouts --- */
+        .projects-grid {
+            display: grid;
+            gap: clamp(12px, 2vh, 24px);
+            flex: 1;
+            min-height: 0;
+            width: 100%;
+        }
+
+        .grid-commercial { grid-template-columns: 1fr; }
+        @media (min-width: 640px) { .grid-commercial { grid-template-columns: 1fr 1fr; } }
+        @media (min-width: 1025px) { .grid-commercial { grid-template-columns: repeat(3, 1fr); grid-auto-rows: minmax(220px, auto) } }
+
+        .grid-interior { grid-template-columns: 1fr; gap: 30px; }
+        @media (min-width: 640px) { .grid-interior { grid-template-columns: 1fr 1fr; } }
+        @media (min-width: 1025px) {
+            .grid-interior {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(2, 1fr);
+                max-width: 1100px;
+                margin: 0 auto;
+                gap: clamp(20px, 4vh, 40px);
+            }
+        }
+
+        /* --- Card Architecture --- */
+        .project-card {
+            background-color: #e2e8f0;
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            border: 1.5px solid #fff;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: transform 500ms cubic-bezier(0.215, 0.61, 0.355, 1);
+            cursor: pointer;
+            height: auto;
+            min-height: 200px;
+        }
+
+        @media (min-width: 1025px) { 
+            .project-card { height: auto; }
+        }
+        
+
+        /* Images */
+        .c-plot { background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1591389067442-a25a21d3399b?q=80&w=1000&auto=format&fit=crop'); }
+        .c-mall { background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1000&auto=format&fit=crop'); }
+        .c-warehouse { background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=1000&auto=format&fit=crop'); }
+        .c-inst { background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=1000&auto=format&fit=crop'); }
+        .c-hosp { background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?q=80&w=1000&auto=format&fit=crop'); }
+        .c-rent { background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1000&auto=format&fit=crop'); }
+
+        .i-plan { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1503387762-592dea58ef2e?q=80&w=1000&auto=format&fit=crop'); }
+        .i-design { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1000&auto=format&fit=crop'); }
+        .i-reno { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?q=80&w=1000&auto=format&fit=crop'); }
+        .i-custom { background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1556912177-d540263f35c5?q=80&w=1000&auto=format&fit=crop'); }
+
+        .project-card:hover { transform: scale(1.02); box-shadow: 0 12px 25px rgba(0,0,0,0.15); z-index: 10; }
+
+        .card-img-wrap {
+            position: relative;
+            flex: 1;
+            display: flex;
+            align-items: center; 
+            justify-content: center;
+            transition: flex 500ms cubic-bezier(0.215, 0.61, 0.355, 1);
+        }
+
+        .view-interior .card-img-wrap { align-items: flex-end; padding-bottom: 15px; }
+
+        .card-title {
+            color: #fff;
+            text-align: center;
+            font-size: clamp(18px, 2.5vh, 24px);
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+            line-height: 1.1;
+            padding: 0 20px;
+            z-index: 2;
+        }
+
+        .view-interior .card-title { font-size: clamp(22px, 3.5vh, 32px); }
+
+        /* --- Animated Footer (Alignment Fix for 99.jpg) --- */
+        .card-footer {
+            background: #fff;
+            padding: 0 20px;
+            text-align: center;
+            border-radius: 0 0 12px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: height 500ms cubic-bezier(0.215, 0.61, 0.355, 1);
+            height: clamp(60px, 8vh, 85px); 
+            flex-shrink: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .view-interior .card-footer { height: clamp(80px, 10vh, 105px); }
+
+        .project-card:hover .card-footer {
+            height: 50%;
+        }
+
+        .primary-label {
+            color: var(--green-prism);
+            font-family: "Inter", sans-serif;
+            font-size: clamp(16px, 2.2vh, 20px);
+            font-weight: 700;
+            transition: transform 500ms ease-out;
+            margin: 0;
+        }
+        
+        .project-card:hover .primary-label { transform: translateY(-10px); }
+
+        .desc-text {
+            font-size: clamp(14px, 1.8vh, 16px);
+            color: #222;
+            font-weight: 400;
+            line-height: 1.3;
+            max-width: 95%;
+            margin-top: 8px;
+            display: block; 
+            transition: opacity 400ms ease;
+        }
+
+        .view-commercial .desc-text { display: none; }
+
+        .btn-details {
+            background: var(--btn-brown);
+            color: #fff;
+            border: none;
+            padding: 10px 35px; 
+            border-radius: 8px;
+            font-family: "Manrope", sans-serif;
+            font-weight: 700;
+            font-size: 15px; 
+            opacity: 0;
+            visibility: hidden;
+            transition: all 400ms cubic-bezier(0.215, 0.61, 0.355, 1) 100ms;
+            cursor: pointer;
+            position: absolute; 
+            bottom: 10px;
+            transform: translateY(20px);
+        }
+
+        .project-card:hover .btn-details { 
+            opacity: 1; 
+            transform: translateY(0); 
+            visibility: visible;
+            position: relative; 
+            bottom: auto;
+            margin-top: 10px;
+            border-radius: 20px;
+        }
+        
+        .btn-details:hover { background-color: var(--btn-hover); }
+
+        /* --- Floating Switcher ANIMATION --- */
+        .switch-view-btn {
+            position: fixed;
+            right: 0;
+            top: 50%;
+            border-radius: 12px 0 0 12px;
+            width: clamp(160px, 14vw, 190px);
+            height: 65px;
+            display: flex;
+            align-items: center;
+            padding: 0 15px;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            z-index: 1100;
+            transition: background-color 500ms cubic-bezier(0.215, 0.61, 0.355, 1), 
+                        width 500ms cubic-bezier(0.215, 0.61, 0.355, 1);
+            color: #fff;
+        }
+
+        .switch-view-btn.to-interior { background: var(--neon-light); }
+        .switch-view-btn.to-interior:hover { background: var(--blue-prism); width: clamp(180px, 15vw, 210px); }
+        .switch-view-btn.to-commercial { background: var(--blue-prism); }
+        .switch-view-btn.to-commercial:hover { background: var(--green-prism); width: clamp(180px, 15vw, 210px); }
+
+        .switch-icon {
+            width: 36px; height: 36px; background: rgba(255,255,255,0.2); border-radius: 8px;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+
+        .switch-label { display: flex; flex-direction: column; line-height: 1.2; }
+        .switch-sub { font-size: 11px; font-weight: 200; text-transform: uppercase; letter-spacing: 0.5px; }
+        .switch-main { font-size: 14px; font-weight: 700; letter-spacing: 1px; }
+
+        @media (max-width: 1024px) {
+            .switch-view-btn { top: auto; bottom: 12%; }
+        }
+
+               /* ==============================
+   FOOTER SOCIAL ICONS
+============================== */
+        .footer-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            background: #f1f5f9;
+            /* subtle slate */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64748b;
+            /* slate-500 */
+            font-size: 16px;
+            transition: all 0.25s ease;
+        }
+
+        .footer-icon:hover {
+            background: #0f172a;
+            /* dark */
+            color: #fff;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+<!-- MOBILE MENU OVERLAY -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="menu-close-btn" onclick="toggleMenu()">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="index.html" class="mobile-nav-link" onclick="toggleMenu()">Home</a>
+        <a href="About.html" class="mobile-nav-link" onclick="toggleMenu()">About</a>
+        <a href="Project.html" class="mobile-nav-link active" onclick="toggleMenu()">Projects</a>
+        <a href="Blog.html" class="mobile-nav-link" onclick="toggleMenu()">Blog</a>
+        <a href="Testimonials.html" class="mobile-nav-link" onclick="toggleMenu()">Testimonials</a>
+        <a href="Contact.html" class="mobile-nav-link" onclick="toggleMenu()">Contact</a>
+    </div>
+
+<div class="app-container">
+    <header class="header">
+            <button class="hamburger" id="hamburgerBtn" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <a href="prism_why_us.html" class="logo">SANTI</a>
+
+            <nav class="desktop-nav">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="About.html" class="nav-link">About</a>
+                <a href="Project.html" class="nav-link active">Projects</a>
+                <a href="Blog.html" class="nav-link">Blog</a>
+                <a href="Testimonials.html" class="nav-link">Testimonials</a>
+                <a href="Contact.html" class="nav-link">Contact</a>
+            </nav>
+
+            <div class="header-right">
+                <div class="call-icon">
+                    <svg viewBox="0 0 24 24" fill="#cc3e35" width="16" height="16">
+                        <path
+                            d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z" />
+                    </svg>
+                </div>
+                <div class="call-info">
+                    <span class="call-label">Call Us</span>
+                    <span class="call-number">+91 123456789</span>
+                </div>
+            </div>
+        </header>
+
+    <main class="main" id="main-content">
+        <!-- COMMERCIAL VIEW -->
+        <section id="view-commercial" class="view-pane active view-commercial">
+            <div class="hero">
+                <h1 class="hero-title"><span class="text-blue">Designing Inspiring </span> <span class="text-green">Spaces</span></h1>
+                <p class="hero-desc">We plan, build, and manage commercial assets to deliver predictable returns with zero hassle.</p>
+            </div>
+            <div class="projects-grid grid-commercial">
+                <div class="project-card c-plot">
+                    <div class="card-img-wrap"><h3 class="card-title">Plot Layout Development</h3></div>
+                    <div class="card-footer">
+                        <p class="primary-label">₹399* Per sq.ft.</p>
+                        <button class="btn-details">More Details</button>
+                    </div>
+                </div>
+                <div class="project-card c-mall">
+                    <div class="card-img-wrap"><h3 class="card-title">Shopping Complex Bareshell</h3></div>
+                    <div class="card-footer">
+                        <p class="primary-label">₹1,199* Per sq.ft.</p>
+                        <button class="btn-details">More Details</button>
+                    </div>
+                </div>
+                <div class="project-card c-warehouse">
+                    <div class="card-img-wrap"><h3 class="card-title">Industrial Warehouse</h3></div>
+                    <div class="card-footer">
+                        <p class="primary-label">₹1,249* Per sq.ft.</p>
+                        <button class="btn-details">More Details</button>
+                    </div>
+                </div>
+                <div class="project-card c-inst">
+                    <div class="card-img-wrap"><h3 class="card-title">Institutional Buildings</h3></div>
+                    <div class="card-footer">
+                        <p class="primary-label">₹1,349* Per sq.ft.</p>
+                        <button class="btn-details">More Details</button>
+                    </div>
+                </div>
+                <div class="project-card c-hosp">
+                    <div class="card-img-wrap"><h3 class="card-title">Hospital Bareshell</h3></div>
+                    <div class="card-footer">
+                        <p class="primary-label">₹1,399* Per sq.ft.</p>
+                        <button class="btn-details">More Details</button>
+                    </div>
+                </div>
+                <div class="project-card c-rent">
+                    <div class="card-img-wrap"><h3 class="card-title">Rental/PG Building</h3></div>
+                    <div class="card-footer">
+                        <p class="primary-label">₹1,999* Per sq.ft.</p>
+                        <button class="btn-details">More Details</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERIOR VIEW -->
+        <section id="view-interior" class="view-pane view-interior">
+            <div class="hero">
+                <h1 class="hero-title"><span class="text-green">From Blank Walls</span> <span class="text-blue">To Living Stories</span></h1>
+                <p class="hero-desc">Transforming Spaces Into Warm Homes</p>
+            </div>
+            <div class="projects-grid grid-interior">
+                <div class="project-card i-plan">
+                    <div class="card-img-wrap"><h3 class="card-title">Planning & Concept</h3></div>
+                    <div class="card-footer">
+                        <p class="desc-text">Turning your ideas into smart buildable designs.</p>
+                        <button class="btn-details">More Details</button>
+                    </div>
+                </div>
+                <div class="project-card i-design">
+                    <div class="card-img-wrap"><h3 class="card-title">Interior Design</h3></div>
+                    <div class="card-footer">
+                        <p class="desc-text">Stylish functional interiors that reflect you.</p>
+                        <button class="btn-details">More Details</button>
+                    </div>
+                </div>
+                <div class="project-card i-reno">
+                    <div class="card-img-wrap"><h3 class="card-title">Renovation</h3></div>
+                    <div class="card-footer">
+                        <p class="desc-text">Transforming spaces with modern cohesive upgrades.</p>
+                        <button class="btn-details">More Details</button>
+                    </div>
+                </div>
+                <div class="project-card i-custom">
+                    <div class="card-img-wrap"><h3 class="card-title">Others/Custom</h3></div>
+                    <div class="card-footer">
+                        <p class="desc-text">Modern upgrades that transform your space.</p>
+                        <button class="btn-details">More Details</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Switch Button -->
+        <div class="switch-view-btn to-interior" id="viewToggle" onclick="toggleView()">
+            <div class="switch-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17,17V15H13V17H11V15H7V17H5V11H7V13H11V11H13V13H17V11H19V17H17M11,10V8H7V10H5V4H7V6H11V4H13V6H17V4H19V10H17V8H13V10H11Z"/></svg>
+            </div>
+            <div class="switch-label">
+                <span class="switch-sub">Switch view</span>
+                <span class="switch-main" id="switch-target">INTERIOR</span>
+            </div>
+        </div>
+    </main>
+
+     <!-- Footer -->
+    <footer class="footer-content bg-white border-t border-slate-100 py-6 lg:py-8 flex-shrink-0 mt-auto">
+        <div
+            class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row md:items-center md:justify-between text-slate-400 text-[11px] lg:text-xs font-medium">
+
+            <!-- LEFT -->
+            <p class="text-center md:text-left">
+                Copyright 2026 @ Construction
+            </p>
+
+            <!-- CENTER (Social Icons) -->
+            <div class="flex justify-center gap-4 mt-4 md:mt-0 order-2 md:order-2">
+                <a href="#" class="footer-icon">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="footer-icon">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="footer-icon">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+                <a href="#" class="footer-icon">
+                    <i class="fab fa-twitter"></i>
+                </a>
+            </div>
+
+            <!-- RIGHT -->
+            <div class="flex flex-col items-center md:flex-row md:space-x-8 mt-4 md:mt-0 order-2 md:order-3">
+                <a href="#" class="hover:text-slate-900 transition">Privacy Policy</a>
+                <a href="#" class="hover:text-slate-900 transition">Terms of Service</a>
+            </div>
+
+        </div>
+    </footer>
+</div>
+
+<script>
+    let currentView = 'commercial';
+
+    function toggleView() {
+        const commPane = document.getElementById('view-commercial');
+        const intPane = document.getElementById('view-interior');
+        const toggleBtn = document.getElementById('viewToggle');
+        const toggleLabel = document.getElementById('switch-target');
+
+        if (currentView === 'commercial') {
+            commPane.classList.remove('active');
+            intPane.classList.add('active');
+            toggleBtn.classList.remove('to-interior');
+            toggleBtn.classList.add('to-commercial');
+            toggleLabel.innerText = 'COMMERCIAL';
+            currentView = 'interior';
+        } else {
+            intPane.classList.remove('active');
+            commPane.classList.add('active');
+            toggleBtn.classList.remove('to-commercial');
+            toggleBtn.classList.add('to-interior');
+            toggleLabel.innerText = 'INTERIOR';
+            currentView = 'commercial';
+        }
+    }
+
+    function toggleMenu() {
+        const menu = document.getElementById('mobileMenu');
+        const btn = document.getElementById('hamburgerBtn');
+        menu.classList.toggle('open');
+        btn.classList.toggle('open');
+        if (window.innerWidth <= 1024) {
+            document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : 'auto';
+        }
+    }
+
+    function handleResize() {
+        if (window.innerWidth > 1024) {
+            document.body.style.overflow = 'hidden';
+            document.getElementById('mobileMenu').classList.remove('open');
+            document.getElementById('hamburgerBtn').classList.remove('open');
+        } else {
+            document.body.style.overflow = 'auto';
+        }
+    }
+
+    window.addEventListener('resize', handleResize);
+    handleResize();
+</script>
+
+</body>
+</html>
